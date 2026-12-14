@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Lecture references and methods · Independent study guide to Stanford CS231n, Spring 2026. Explore lecture slides, browser activities and saved experiment results.">
+<title>Lecture references and methods · CS231n Study Guide</title>
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/group.css">
+<script defer src="../assets/studio.js"></script>
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../index.html" aria-label="CS231n study guide home">CS231n<span> Study Guide</span></a>
+<nav class="nav-links" aria-label="Main navigation"><a href="../teaching/01_scenario_companion.html">Study map</a> <a href="../slides.html">Slides</a> <a href="../experiments.html">Experiments</a> <a class="optional" href="../teaching/00_backpropagation.html">Backprop</a></nav>
+</div>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="main">
+<div class="page-head wrap">
+<p class="breadcrumb"><a href="../index.html">Overview</a> / <a href="../teaching/01_scenario_companion.html">Study map</a>
+</p>
+<p class="eyebrow">Source guide</p>
+<h1>A common language<br>for your questions.</h1>
+<p class="lead">Use the official lecture for definitions, the guide for an accessible explanation, and the saved results for evidence. These are three different layers of the learning experience.</p>
+</div>
+<section class="wrap narrow" style="padding-bottom:60px">
+<div class="notice"><strong>How citations work</strong>
+<p>All links below point to slides listed in the official 2026 schedule. “PDF page” means the one-based position in the PDF viewer, not necessarily the number printed on the slide. Some files retain older dates in their footers.</p>
+<p>Lecture ideas are paraphrased and linked, not presented as official solution text. Interactive diagrams and teaching examples are newly written. Full lecture decks are not bundled.</p>
+</div>
+<div class="actions"><a class="pill" href="https://cs231n.stanford.edu/2026/schedule.html" target="_blank" rel="noopener">Official 2026 course schedule</a>
+</div>
+</section>
+<section class="wash section">
+<div class="wrap">
+<h2 style="margin-bottom:40px">Read the relevant page.<br>Then return to the experiment.</h2>
+<div class="lecture-index">
+<article class="lecture-card">
+<p class="eyebrow">Lecture 2 · PDF page 30</p>
+<h3>Nearest neighbors</h3>
+<p>k-nearest neighbors assigns a label by voting among nearby examples. The distance is measured in the chosen representation.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_2.pdf#page=30" target="_blank" rel="noopener">Open official slides</a><a href="nearest-neighbors.html">Read the guided lesson</a>
+</div>
+</article>
+<article class="lecture-card">
+<p class="eyebrow">Lecture 2 · PDF page 76</p>
+<h3>Scores &amp; Softmax</h3>
+<p>A linear classifier computes class scores from image values and learned weights. Softmax converts scores into a probability distribution.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_2.pdf#page=76" target="_blank" rel="noopener">Open official slides</a><a href="scores-and-softmax.html">Read the guided lesson</a>
+</div>
+</article>
+<article class="lecture-card">
+<p class="eyebrow">Lecture 4 · PDF page 15</p>
+<h3>Two-layer network</h3>
+<p>A multilayer perceptron composes learned transformations with nonlinear activation functions. Backpropagation computes derivatives through this composition.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_4.pdf#page=15" target="_blank" rel="noopener">Open official slides</a><a href="two-layer-network.html">Read the guided lesson</a>
+</div>
+</article>
+<article class="lecture-card">
+<p class="eyebrow">Lecture 5 · PDF page 23</p>
+<h3>Image features</h3>
+<p>Hand-designed image features summarize properties such as edge orientation and color, before a classifier uses them.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_5.pdf#page=23" target="_blank" rel="noopener">Open official slides</a><a href="image-features.html">Read the guided lesson</a>
+</div>
+</article>
+<article class="lecture-card">
+<p class="eyebrow">Lecture 3 · PDF page 48</p>
+<h3>Deep networks &amp; optimizers</h3>
+<p>Gradient descent moves parameters opposite the gradient. Learning rate and optimizer choices control how those updates are applied.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_3.pdf#page=48" target="_blank" rel="noopener">Open official slides</a><a href="deep-networks.html">Read the guided lesson</a>
+</div>
+</article>
+<article class="lecture-card">
+<p class="eyebrow">Lecture 6 · PDF page 12</p>
+<h3>Normalization</h3>
+<p>Normalization standardizes activations, then uses learned scale and shift parameters. Different methods compute statistics over different axes.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_6.pdf#page=12" target="_blank" rel="noopener">Open official slides</a><a href="normalization.html">Read the guided lesson</a>
+</div>
+</article>
+<article class="lecture-card">
+<p class="eyebrow">Lecture 6 · PDF page 16</p>
+<h3>Dropout</h3>
+<p>Dropout randomly suppresses activations during training. Inverted dropout rescales surviving values so their expectation is preserved.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_6.pdf#page=16" target="_blank" rel="noopener">Open official slides</a><a href="dropout.html">Read the guided lesson</a>
+</div>
+</article>
+<article class="lecture-card">
+<p class="eyebrow">Lecture 5 · PDF page 55</p>
+<h3>Convolution</h3>
+<p>A convolution applies shared filter weights across spatial positions, producing an activation map.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_5.pdf#page=55" target="_blank" rel="noopener">Open official slides</a><a href="convolution.html">Read the guided lesson</a>
+</div>
+</article>
+<article class="lecture-card">
+<p class="eyebrow">Lecture 4 · PDF page 9</p>
+<h3>PyTorch training</h3>
+<p>Analytic gradients can be checked against numerical differences. Gradient calculation and parameter updates are separate operations.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_4.pdf#page=9" target="_blank" rel="noopener">Open official slides</a><a href="pytorch-training.html">Read the guided lesson</a>
+</div>
+</article>
+<article class="lecture-card">
+<p class="eyebrow">Lecture 7 · PDF page 86</p>
+<h3>Recurrent captioning</h3>
+<p>An image-captioning model conditions word generation on visual information and preceding context. Generated captions can still be incorrect.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_7.pdf#page=86" target="_blank" rel="noopener">Open official slides</a><a href="image-captioning.html">Read the guided lesson</a>
+</div>
+</article>
+<article class="lecture-card">
+<p class="eyebrow">Lecture 8 · PDF page 99</p>
+<h3>Attention &amp; Transformers</h3>
+<p>Causal attention restricts access to future tokens during next-token prediction. Vision Transformers instead process image patches as tokens.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_8.pdf#page=99" target="_blank" rel="noopener">Open official slides</a><a href="attention.html">Read the guided lesson</a>
+</div>
+</article>
+<article class="lecture-card">
+<p class="eyebrow">Lecture 12 · PDF page 72</p>
+<h3>Self-supervised learning</h3>
+<p>SimCLR creates positive pairs through image augmentations and learns representations using a contrastive objective.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_12.pdf#page=72" target="_blank" rel="noopener">Open official slides</a><a href="self-supervision.html">Read the guided lesson</a>
+</div>
+</article>
+<article class="lecture-card">
+<p class="eyebrow">Lecture 14 · PDF page 115</p>
+<h3>Diffusion</h3>
+<p>In the DDPM view, a known forward process adds Gaussian noise. A learned reverse process generates samples through successive denoising steps.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_14.pdf#page=115" target="_blank" rel="noopener">Open official slides</a><a href="diffusion.html">Read the guided lesson</a>
+</div>
+</article>
+<article class="lecture-card">
+<p class="eyebrow">Lecture 16 · PDF page 29</p>
+<h3>CLIP &amp; DINO</h3>
+<p>Vision-language pretraining can support zero-shot use: compare image and text representations without fitting a new classifier for every prompt.</p>
+<div class="read-more"><a href="https://cs231n.stanford.edu/slides/2026/lecture_16.pdf#page=29" target="_blank" rel="noopener">Open official slides</a><a href="vision-and-language.html">Read the guided lesson</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="wrap section narrow methods" id="checks">
+<p class="eyebrow">Reading a result</p>
+<h2>What the runs show.</h2>
+<p>All 14 notebooks ran through their code cells without an execution error. The examples on this site use small inputs to explore the same concepts. The scores and figures come from the recorded notebook runs.</p>
+<h3>Numerical checks</h3>
+<p>In <a href="diffusion.html#evidence">diffusion</a>, two relative errors exceeded the original limit of 0.000001. The U-Net forward error was 0.00000812 and the guidance error was 0.00004273. The samples used the supplied pretrained checkpoint. The run did not repeat its 70,000 training steps.</p>
+<p>In <a href="self-supervision.html#evidence">SimCLR</a>, a float32 comparison of the naive loss reached 1.13 × 10⁻⁷ against a stated expectation of 1 × 10⁻⁷. The vectorized checks met the threshold. Batch normalization running statistics could change during probe training even with encoder weights frozen.</p>
+<h3>Comparison limits</h3>
+<p>These experiments used different splits, run lengths and evaluation measures. An accuracy on training images and an accuracy on unseen images answer different questions. For the two-layer, feature and fully connected networks, earlier test scores were visible before retuning. Treat these results as exploratory.</p>
+<p>The <a href="vision-and-language.html#evidence">segmentation readout</a> trained on frame 40 of a single DAVIS video. The first and last frames informed model selection. Mean overlap across the 99 frames includes the training frame. A new video would provide a different test.</p>
+<div class="read-more"><a href="../data/results.json">Saved results (JSON)</a><a href="../data/checks.json">Numerical checks (JSON)</a>
+</div>
+<h3>Course materials and credits</h3>
+<p>Stanford’s CS231n teaching team provides the <a href="https://cs231n.stanford.edu/2026/schedule.html" target="_blank" rel="noopener noreferrer">slides and schedule</a> and <a href="https://cs231n.stanford.edu/2026/assignments.html" target="_blank" rel="noopener noreferrer">assignments and collaboration guidelines</a>. The guide links to these materials at their source. Students taking the course should follow its current rules on individual work and AI use.</p>
+<p>The saved figures include examples from CIFAR-10 (Alex Krizhevsky, Vinod Nair and Geoffrey Hinton), Microsoft COCO and its contributing photographers, and the DAVIS video segmentation benchmark. The diffusion samples use the course’s pretrained checkpoint. Third-party materials retain their original rights and terms.</p>
+</section>
+</main>
+<footer class="footer">
+<div class="wrap">
+<strong>CS231n Study Guide</strong>
+<p style="margin-top:12px">An independent, AI-assisted companion to Stanford CS231n, Spring 2026. Stanford hosts the official slides, handouts and starter code. This guide adds explanations, activities and experiment summaries for self-study.</p>
+<div class="footer-links">
+<a href="../slides.html">Slides</a>
+<a href="../experiments.html">Experiments</a>
+<a href="../learn/sources.html">Sources and limitations</a>
+<a href="https://cs231n.stanford.edu/2026/" target="_blank" rel="noopener noreferrer">Stanford course</a>
+<a href="https://cs231n.stanford.edu/2026/assignments.html" target="_blank" rel="noopener noreferrer">Course guidelines</a>
+<a href="https://github.com/yikangliu823/cs231n-study-guide" target="_blank" rel="noopener noreferrer">GitHub</a>
+</div>
+<p>Activities run in your browser. Notes and progress stay in this browser when local storage is available. Sharing a lesson link leaves your notes private.</p>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* Reading lists, course links and browser exercises. */
+.brand, .nav-links a { white-space: nowrap; }
+.nav-links a[aria-current] { font-weight: 600; }
+.hero .actions, .hero-caption { flex-wrap: wrap; }
+.hero .eyebrow { line-height: 1.6; }
+.catalog { padding-bottom: clamp(60px, 8vw, 112px); }
+.catalog-row {
+  display: grid;
+  grid-template-columns: minmax(76px, 1fr) minmax(0, 6fr) minmax(180px, 2fr);
+  gap: 26px;
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding: 36px 0;
+}
+.catalog-row:last-child { border-bottom: 1px solid var(--line); }
+.row-num, .outcome strong, .try-lab output, .lab-visual strong {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.03em;
+}
+.row-num { color: var(--muted); font-size: 17px; font-weight: 550; padding-top: 3px; }
+.catalog-row h2, .catalog-row h3 {
+  font-size: clamp(23px, 2.2vw, 30px);
+  line-height: 1.16;
+  letter-spacing: -.032em;
+}
+.catalog-row h3 a { color: var(--ink); }
+.catalog-row p { color: var(--muted); margin-top: 9px; }
+.row-links, .row-tools { display: flex; flex-wrap: wrap; gap: 12px 22px; }
+.row-links { margin-top: 16px; font-size: 16px; }
+.row-tools { justify-content: flex-end; }
+.row-tools a {
+  border: 1px solid var(--blue);
+  border-radius: 24px;
+  padding: 7px 16px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.row-tools a:hover { background: var(--blue); color: white; text-decoration: none; }
+.outcome { text-align: right; padding-left: 8px; }
+.outcome strong { display: block; line-height: 1.2; font-size: 24px; font-weight: 600; }
+.outcome span { display: block; color: var(--muted); margin-top: 6px; font-size: 15px; }
+.assignment .actions { margin: 22px 0 36px; }
+.methods h3 { margin: 44px 0 14px; }
+.methods h2 + p { margin-top: 24px; }
+.methods .read-more + h3 { margin-top: 8px; }
+.try-lab { margin-top: 28px; padding: clamp(20px, 4vw, 38px); background: var(--wash); border-radius: 26px; }
+.lab-label { display: flex; align-items: baseline; gap: 18px; justify-content: space-between; font-weight: 600; }
+.lab-label output { color: var(--blue); font-size: 28px; }
+.try-lab input { display: block; width: 100%; height: 44px; margin: 6px 0 18px; accent-color: var(--blue); cursor: pointer; }
+.lab-visual { display: flex; align-items: stretch; flex-wrap: wrap; gap: 8px; }
+.lab-visual > div { flex: 1 1 125px; background: white; border-radius: 14px; padding: 16px; }
+.lab-visual > div span { color: var(--muted); display: block; font-size: 15px; }
+.lab-visual strong { display: block; line-height: 1.25; font-size: clamp(23px, 3vw, 32px); font-weight: 550; margin-top: 4px; }
+.lab-visual .unit { text-align: center; padding: 10px; border-radius: 10px; font-size: 17px; flex: 1 0 auto; }
+.unit.faded { background: #e3e4e9; color: #53545a; }
+.unit.on { color: #fff; background: #055ba8; }
+.unit.ink { background: #1d1d1f; color: #fff; }
+.unit.light { background: white; box-shadow: inset 0 0 0 1px var(--line); }
+.try-lab [data-outcome] { margin: 24px 0 8px; }
+.try-lab .text-button { padding-bottom: 0; }
+.lesson-body, .lesson-body code, .methods { overflow-wrap: anywhere; }
+.lesson-body { min-width: 0; }
+@media (max-width: 790px) {
+  .brand span, .nav-links .optional { display: none; }
+  .catalog-row { gap: 14px; grid-template-columns: 66px minmax(0, 1fr); }
+  .row-tools, .outcome { grid-column: 2; justify-content: flex-start; text-align: left; padding: 0; }
+  .outcome { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+  .outcome strong { font-size: 20px; }
+  .outcome span { margin: 0; }
+  .lab-visual { gap: 5px; }
+  .lab-visual .unit { padding: 9px 6px; font-size: 15px; }
+}
+@media (max-width: 520px) {
+  .catalog-row { grid-template-columns: 100%; gap: 12px; padding: 26px 0; }
+  .row-tools, .outcome { grid-column: 1; }
+  .row-num { font-size: 15px; }
+  .row-links, .row-tools { gap: 10px 18px; }
+  .row-links a { padding: 4px 0; }
+  .page-head h1 { font-size: clamp(36px, 10vw, 48px); overflow-wrap: anywhere; }
+  .try-lab .lab-visual > div { padding: 12px; flex-basis: 96px; }
+  .hero .actions { gap: 16px; }
+  .nav-links { gap: 12px; }
+}
+@media (max-width: 370px) {
+  .nav-inner { gap: 6px; }
+  .brand { font-size: 16px; }
+  .nav-links { gap: 9px; font-size: 12px; }
+  .wrap { width: calc(100% - 30px); }
+}

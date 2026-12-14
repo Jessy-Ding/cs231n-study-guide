@@ -1,0 +1,145 @@
+{
+  "description": "Selected numerical reference checks. The SimCLR comparison below uses the rounded value reported in the run.",
+  "relative_error_checks": [
+    {
+      "notebook": "Transformer_Captioning.ipynb",
+      "cell": 19,
+      "relative": 0.00017949659048965922,
+      "absolute": 4.809465408323055e-05,
+      "original_relative_limit": 0.007,
+      "strict_passed": true
+    },
+    {
+      "notebook": "Transformer_Captioning.ipynb",
+      "cell": 19,
+      "relative": 9.809519326315612e-05,
+      "absolute": 4.194674491880823e-05,
+      "original_relative_limit": 0.007,
+      "strict_passed": true
+    },
+    {
+      "notebook": "Transformer_Captioning.ipynb",
+      "cell": 19,
+      "relative": 0.006226898176165351,
+      "absolute": 4.713006019591015e-05,
+      "original_relative_limit": 0.007,
+      "strict_passed": true
+    },
+    {
+      "notebook": "Transformer_Captioning.ipynb",
+      "cell": 23,
+      "relative": 0.00021699471301977143,
+      "absolute": 4.519357681276315e-05,
+      "original_relative_limit": 0.001,
+      "strict_passed": true
+    },
+    {
+      "notebook": "Transformer_Captioning.ipynb",
+      "cell": 26,
+      "relative": 8.386729410631422e-08,
+      "absolute": 4.2472839245633054e-08,
+      "original_relative_limit": 1e-06,
+      "strict_passed": true
+    },
+    {
+      "notebook": "Transformer_Captioning.ipynb",
+      "cell": 28,
+      "relative": 1.4597957790730836e-07,
+      "absolute": 1.8135742185787507e-07,
+      "original_relative_limit": 1e-05,
+      "strict_passed": true
+    },
+    {
+      "notebook": "Transformer_Captioning.ipynb",
+      "cell": 37,
+      "relative": 9.182286955268188e-08,
+      "absolute": 4.371185302609604e-08,
+      "original_relative_limit": 0.0001,
+      "strict_passed": true
+    },
+    {
+      "notebook": "Transformer_Captioning.ipynb",
+      "cell": 39,
+      "relative": 4.162545799227941e-08,
+      "absolute": 4.808197018313365e-08,
+      "original_relative_limit": 1e-06,
+      "strict_passed": true
+    },
+    {
+      "notebook": "Transformer_Captioning.ipynb",
+      "cell": 41,
+      "relative": 2.3590082771647052e-07,
+      "absolute": 5.6036682127835746e-08,
+      "original_relative_limit": 1e-06,
+      "strict_passed": true
+    },
+    {
+      "notebook": "DDPM.ipynb",
+      "cell": 9,
+      "relative": 0.0,
+      "absolute": 0.0,
+      "original_relative_limit": 0.0,
+      "strict_passed": true
+    },
+    {
+      "notebook": "DDPM.ipynb",
+      "cell": 12,
+      "relative": 1.0600407449601335e-06,
+      "absolute": 1.1920928955078125e-06,
+      "original_relative_limit": 1e-05,
+      "strict_passed": true
+    },
+    {
+      "notebook": "DDPM.ipynb",
+      "cell": 12,
+      "relative": 1.8902662759501254e-06,
+      "absolute": 1.2218952178955078e-06,
+      "original_relative_limit": 1e-05,
+      "strict_passed": true
+    },
+    {
+      "notebook": "DDPM.ipynb",
+      "cell": 18,
+      "relative": 8.12163156882685e-06,
+      "absolute": 1.5058781051568992e-06,
+      "original_relative_limit": 1e-06,
+      "strict_passed": false
+    },
+    {
+      "notebook": "DDPM.ipynb",
+      "cell": 20,
+      "relative": 7.432147198281673e-07,
+      "absolute": 4.4616699220512146e-05,
+      "original_relative_limit": 1e-06,
+      "strict_passed": true
+    },
+    {
+      "notebook": "DDPM.ipynb",
+      "cell": 22,
+      "relative": 6.96344541990084e-08,
+      "absolute": 4.786682139545917e-08,
+      "original_relative_limit": 1e-06,
+      "strict_passed": true
+    },
+    {
+      "notebook": "DDPM.ipynb",
+      "cell": 22,
+      "relative": 3.3032469825584936e-08,
+      "absolute": 4.410400400445269e-08,
+      "original_relative_limit": 1e-06,
+      "strict_passed": true
+    },
+    {
+      "notebook": "DDPM.ipynb",
+      "cell": 31,
+      "relative": 4.2728542972710117e-05,
+      "absolute": 5.852384948656919e-06,
+      "original_relative_limit": 1e-06,
+      "strict_passed": false
+    }
+  ],
+  "simclr_float32_naive": {
+    "relative_approx": 1.13e-07,
+    "printed_expectation": 1e-07
+  }
+}

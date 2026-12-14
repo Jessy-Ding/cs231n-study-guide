@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="See how machines see · Independent study guide to Stanford CS231n, Spring 2026. Explore lecture slides, browser activities and saved experiment results.">
+<title>See how machines see · CS231n Study Guide</title>
+<link rel="stylesheet" href="assets/studio.css">
+<link rel="stylesheet" href="assets/group.css">
+<script defer src="assets/studio.js"></script>
+
+</head>
+<body data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="index.html" aria-label="CS231n study guide home">CS231n<span> Study Guide</span></a>
+<nav class="nav-links" aria-label="Main navigation"><a href="teaching/01_scenario_companion.html">Study map</a> <a href="slides.html">Slides</a> <a href="experiments.html">Experiments</a> <a class="optional" href="teaching/00_backpropagation.html">Backprop</a></nav>
+</div>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="main">
+<section class="hero wrap">
+<p class="eyebrow">Stanford CS231n · Spring 2026 · Independent study</p>
+<h1>See how<br><span>machines see.</span>
+</h1>
+<p class="lead">Start with a picture. Follow the lecture slides.<br>Try an idea, then see what happened in the lab.</p>
+<div class="actions"><a class="pill" href="learn/foundations.html">Start with the basics</a><a href="slides.html">Browse slides</a><a href="experiments.html">Explore 14 experiments</a>
+</div>
+</section>
+<div class="wrap">
+<div class="hero-visual"><img class="hero-photo" src="assets/tennis.png" alt="A tennis player, an image used in the executed DINO experiment">
+<div class="hero-reading">
+<p class="eyebrow" style="color:#a9c4d7">From pixels to meaning</p>
+<h3>You see a player.<br>A model starts with numbers.</h3>
+<p>The journey between those two views is computer vision.</p>
+<div class="flow-mini"><b>Pixels</b><i></i><b>Features</b><i></i><b>Prediction</b>
+</div>
+</div>
+</div>
+<div class="hero-caption"><span>Image from the completed visual-feature experiment.</span><span>Explore the <a href="learn/vision-and-language.html#evidence">image and its learned features</a>.</span>
+</div>
+<div class="home-stats">
+<div><strong>3</strong><span>official assignments</span>
+</div>
+<div><strong>14</strong><span>executed experiments</span>
+</div>
+<div><strong>Your pace</strong><span>no GPU needed for this guide</span>
+</div>
+</div>
+</div>
+<section class="section wash" style="margin-top:80px">
+<div class="wrap route-box">
+<div>
+<p class="eyebrow">A place to begin</p>
+<h2>Where should<br>you start?</h2>
+<p class="lead" style="margin-top:24px">Choose what feels familiar. The path explains the knowledge you need before each experiment.</p>
+<div class="switcher" aria-label="Choose your starting point">
+<button data-route="new" aria-pressed="true">I am new to this</button>
+<button data-route="code" aria-pressed="false">I know some Python</button>
+<button data-route="theory" aria-pressed="false">I know the basics</button>
+</div>
+</div>
+<div class="route-result" aria-live="polite">
+<p class="eyebrow" id="route-label">Recommended starting point</p>
+<h3 id="route-title">A picture is a grid of numbers.</h3>
+<p id="route-desc">No calculus or neural-network vocabulary needed. Explore pixels, predictions, and what “learning” changes.</p>
+<div class="path-line" id="route-path"><span>Pixels</span><span>Scores</span><span>Loss</span><span>Learning</span>
+</div><a class="pill" id="route-link" href="learn/foundations.html">Open foundations</a>
+</div>
+</div>
+</section>
+<section class="section dark">
+<div class="wrap feature-split">
+<div class="reveal">
+<p class="eyebrow">Understand the mechanism</p>
+<h2>Backpropagation.<br>One change<br>at a time.</h2>
+<p class="lead">First, calculate a prediction. Then trace how a tiny weight change affects the error. Only then update the weights.</p>
+<div class="actions"><a class="pill" href="teaching/00_backpropagation.html">Explore the interactive lesson</a>
+</div>
+</div>
+<div class="visual-panel reveal">
+<p class="small">A network with just two weights</p>
+<p class="big-formula" style="margin-top:24px">2 × 0.5 × 1.5<br><span style="color:#74b4ff">= 1.5</span>
+</p>
+<p style="margin-top:26px;color:#b5bbc6">The target is 3.<br>Which weight should change, and why?</p>
+<div class="flow-mini"><b>Predict</b><i></i><b>Trace</b><i></i><b>Update</b>
+</div>
+</div>
+</div>
+</section>
+<section class="section wrap">
+<div class="section-title">
+<p class="eyebrow">The learning path</p>
+<h2>Build understanding.<br>Then build models.</h2>
+<p class="lead">A sequence of ideas, with prerequisites and bridges. The original assignment order remains visible in every lesson.</p>
+</div>
+<div class="chapter-list">
+<div class="chapter">
+<div class="num">01</div>
+<div>
+<h3>Understand the ingredients.</h3>
+<p>Pixels, examples, scores, loss, features, and gradients.</p>
+</div><a href="teaching/01_scenario_companion.html#understand">Explore the foundations</a>
+</div>
+<div class="chapter">
+<div class="num">02</div>
+<div>
+<h3>Make learning work.</h3>
+<p>Depth, normalization, regularization, convolution, and training.</p>
+</div><a href="teaching/01_scenario_companion.html#build">Explore the training path</a>
+</div>
+<div class="chapter">
+<div class="num">03</div>
+<div>
+<h3>Go beyond a label.</h3>
+<p>Captions, attention, self-supervision, generation, and video.</p>
+</div><a href="teaching/01_scenario_companion.html#explore">Explore advanced ideas</a>
+</div>
+</div>
+</section>
+<section class="section wash">
+<div class="wrap">
+<div class="section-title">
+<p class="eyebrow">Evidence you can inspect</p>
+<h2>Watch noise<br>become an image.</h2>
+<p class="lead">Each row shows a saved sampling run from the diffusion assignment. Read from left to right and look for the first step where you can recognize a face.</p>
+</div>
+<figure class="evidence-image"><img src="preview/diffusion.png" alt="Five saved sampling trajectories progressively forming cowboy-hat emoji faces" loading="lazy"><figcaption class="small" style="margin-top:20px">These samples use the course’s pretrained DDPM checkpoint. Two numerical checks exceeded their tolerances. See the experiment for details.</figcaption>
+</figure>
+<div class="actions"><a class="pill" href="learn/diffusion.html">Understand this experiment</a><a href="learn/sources.html">See lecture references and limits</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="wrap">
+<strong>CS231n Study Guide</strong>
+<p style="margin-top:12px">An independent, AI-assisted companion to Stanford CS231n, Spring 2026. Stanford hosts the official slides, handouts and starter code. This guide adds explanations, activities and experiment summaries for self-study.</p>
+<div class="footer-links">
+<a href="slides.html">Slides</a>
+<a href="experiments.html">Experiments</a>
+<a href="learn/sources.html">Sources and limitations</a>
+<a href="https://cs231n.stanford.edu/2026/" target="_blank" rel="noopener noreferrer">Stanford course</a>
+<a href="https://cs231n.stanford.edu/2026/assignments.html" target="_blank" rel="noopener noreferrer">Course guidelines</a>
+<a href="https://github.com/yikangliu823/cs231n-study-guide" target="_blank" rel="noopener noreferrer">GitHub</a>
+</div>
+<p>Activities run in your browser. Notes and progress stay in this browser when local storage is available. Sharing a lesson link leaves your notes private.</p>
+</div>
+</footer>
+</body>
+</html>

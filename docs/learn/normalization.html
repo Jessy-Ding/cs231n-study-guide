@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Normalization · Independent study guide to Stanford CS231n, Spring 2026. Explore lecture slides, browser activities and saved experiment results.">
+<title>Normalization · CS231n Study Guide</title>
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/group.css">
+<script defer src="../assets/studio.js"></script>
+<script defer src="../assets/practice.js"></script>
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../index.html" aria-label="CS231n study guide home">CS231n<span> Study Guide</span></a>
+<nav class="nav-links" aria-label="Main navigation"><a href="../teaching/01_scenario_companion.html">Study map</a> <a href="../slides.html">Slides</a> <a class="current" aria-current="true" href="../experiments.html">Experiments</a> <a class="optional" href="../teaching/00_backpropagation.html">Backprop</a></nav>
+</div>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="main">
+<div class="page-head wrap">
+<p class="breadcrumb"><a href="../index.html">Overview</a> / <a href="../teaching/01_scenario_companion.html">Study map</a>
+</p>
+<p class="eyebrow">A2-Q1 · Build</p>
+<h1>Keep the scale manageable.</h1>
+<p class="lead">Training changes drastically with scale and batch size. Normalize activations.</p>
+</div>
+<div class="wrap lesson-layout">
+<aside class="lesson-side"><strong>In this lesson</strong><a href="#before">Before you begin</a><a href="#concept">The lecture idea</a><a href="#model">Work through it</a><a href="#practice">Try it yourself</a><a href="#predict">Check your thinking</a><a href="#evidence">The real experiment</a><a href="#discuss">Explain it back</a>
+</aside>
+<div class="lesson-body">
+<section id="before">
+<div class="prereq"><strong>Before you begin</strong>
+<p>You should be able to explain deep networks &amp; optimizers. If this is unfamiliar, take the short bridge first. You can return here afterward.</p><a href="deep-networks.html">Review Deep networks &amp; optimizers</a>
+</div>
+<h3>Your goal</h3>
+<p>Explain the input, the operation, and the output of normalization, then identify one way its result could mislead you.</p>
+</section>
+<section id="concept">
+<p class="eyebrow">Begin with the lecture</p>
+<h2>The essential idea.</h2>
+<div class="source-callout">
+<p>Normalization standardizes activations, then uses learned scale and shift parameters. Different methods compute statistics over different axes.</p>
+<p class="small">Lecture idea · paraphrased from the official material</p><a href="https://cs231n.stanford.edu/slides/2026/lecture_6.pdf#page=12" target="_blank" rel="noopener">Lecture 6, PDF page 12 · read the source</a>
+</div>
+<h3>In everyday language</h3>
+<p>Numbers arriving at a layer can have very different scales. Normalization makes their scale more controlled; learned adjustments preserve flexibility.</p>
+<dl class="term-list">
+<div><dt>Activation</dt><dd>A value produced inside a network.</dd>
+</div>
+<div><dt>Batch</dt><dd>A group of examples processed together.</dd>
+</div>
+<div><dt>Running statistics</dt><dd>Stored estimates used by BatchNorm during evaluation.</dd>
+</div>
+</dl>
+</section>
+<section id="model">
+<p class="eyebrow">Make the idea concrete</p>
+<h2>Follow one example.</h2>
+<p>Select each stage to see what it does.</p>
+<div data-flow>
+<div class="flow-steps">
+<button aria-pressed="true" data-flow-text="Inspect the array shape before deciding which values belong in a normalization group."><span>STAGE 1</span>Layer activations</button>
+<button aria-pressed="false" data-flow-text="BatchNorm mixes information across examples; LayerNorm normalizes within each example."><span>STAGE 2</span>Normalize selected axes</button>
+<button aria-pressed="false" data-flow-text="Learned scale and shift allow the network to choose an appropriate output range."><span>STAGE 3</span>Learn scale and shift</button>
+</div>
+<div class="flow-detail" aria-live="polite">Inspect the array shape before deciding which values belong in a normalization group.</div>
+</div>
+</section>
+<section id="practice">
+<p class="eyebrow">Try it in your browser · A2-Q1</p>
+<h2>Can one neighbor change a value?</h2>
+<p id="task">Keep the first two values at 2 and 4. Change the third. Observe how the middle value looks when centered and scaled using all three numbers.</p>
+<div class="try-lab" data-practice="A2-Q1">
+<div class="lab-label">
+<label for="control">Third value</label><output for="control">6</output>
+</div>
+<input id="control" type="range" min="0" max="15" step="0.5" value="6" aria-describedby="task">
+<div class="lab-visual" data-visual>
+</div>
+<p data-outcome aria-live="polite">
+</p>
+<button type="button" class="text-button">Reset example</button>
+<noscript>Enable JavaScript to use this example. The saved results below are available without it.</noscript>
+</div>
+</section>
+<section id="predict">
+<div class="quiz" data-quiz data-correct="1" data-answer="In standard evaluation mode, BatchNorm uses stored estimates. Otherwise a prediction could change when unrelated test examples enter the batch.">
+<p class="eyebrow">Pause and predict</p>
+<h3>Should a deployed BatchNorm prediction use its current test batch statistics?</h3>
+<div class="choices">
+<button type="button" aria-pressed="false" data-choice="0">Yes, for every test batch</button>
+<button type="button" aria-pressed="false" data-choice="1">No, standard evaluation uses stored running statistics</button>
+<button type="button" aria-pressed="false" data-choice="2">Only if there are ten classes</button>
+</div>
+<p class="feedback" aria-live="polite">Choose an answer to see the reasoning.</p>
+</div>
+</section>
+<section id="evidence">
+<p class="eyebrow">Saved experiment</p>
+<h2>Now inspect the evidence.</h2>
+<div class="result-box">
+<div class="metric">Full sweeps</div>
+<div class="metric-label">initialization and batch-size comparisons</div>
+<p>All supplied checks and full initialization/batch-size sweeps.</p>
+</div>
+<figure class="evidence-figure"><img src="../assets/normalization-curves.png" alt="Initialization-scale sweep with a baseline and BatchNorm." loading="lazy"><figcaption><strong>What to look for.</strong> Start with the top panel: orange performs better across many small initialization scales. Then check the bottom panel. Normalization widens the useful range; it does not make every initialization safe. The horizontal axis is logarithmic. <a href="../assets/normalization-curves.png" target="_blank">Open the full-size figure</a>.</figcaption>
+</figure>
+<details>
+<summary>What this result does not establish</summary>
+<p>Normalization is not a replacement for data normalization, correct initialization, or a suitable learning rate.</p>
+</details>
+<h3>Run the course exercise</h3>
+<p>Read the question, get the starter files for Assignment 2 and open <code>BatchNormalization.ipynb</code>. Follow the setup instructions in the handout.</p>
+<div class="read-more"><a href="https://cs231n.github.io/assignments2026/assignment2/#q1-batch-normalization" target="_blank" rel="noopener noreferrer">Official exercise</a><a href="https://cs231n.github.io/assignments/2026/assignment2.zip" target="_blank" rel="noopener noreferrer">Starter files (ZIP)</a><a href="sources.html#checks">How to read the results</a>
+</div>
+<p class="small">The browser example above uses a small illustration. The experiment results come from a separate run of the course notebook.</p>
+</section>
+<section id="discuss">
+<div class="discussion" data-note="normalization">
+<h3>Make it discussable.</h3>
+<p>Explain normalization without using its name. What does the input contain, what changes during learning, and what would count as a misleading result?</p>
+<label class="small" for="note-normalization">Your explanation or question</label><textarea id="note-normalization" placeholder="I think… because… What I still do not understand is…"></textarea>
+<p class="small note-status" aria-live="polite">Optional. Notes are saved on this device when browser storage is available.</p>
+<button class="text-button" data-copy-note>Copy discussion prompt</button>
+</div>
+<div class="completion" style="margin-top:26px">
+<button class="pill secondary" data-complete="normalization" aria-pressed="false">Mark as understood</button><span class="completion-note" aria-live="polite">Self-assessment, not an automatic grade.</span>
+</div>
+</section>
+<section class="next">
+<p class="eyebrow">The bridge to what comes next</p>
+<h3>Stable training is not enough. A model can still memorize the training set.</h3>
+<div class="actions"><a href="../teaching/01_scenario_companion.html">Back to study map</a><a class="pill" href="dropout.html">Dropout</a>
+</div>
+</section>
+</div>
+</div>
+</main>
+<footer class="footer">
+<div class="wrap">
+<strong>CS231n Study Guide</strong>
+<p style="margin-top:12px">An independent, AI-assisted companion to Stanford CS231n, Spring 2026. Stanford hosts the official slides, handouts and starter code. This guide adds explanations, activities and experiment summaries for self-study.</p>
+<div class="footer-links">
+<a href="../slides.html">Slides</a>
+<a href="../experiments.html">Experiments</a>
+<a href="../learn/sources.html">Sources and limitations</a>
+<a href="https://cs231n.stanford.edu/2026/" target="_blank" rel="noopener noreferrer">Stanford course</a>
+<a href="https://cs231n.stanford.edu/2026/assignments.html" target="_blank" rel="noopener noreferrer">Course guidelines</a>
+<a href="https://github.com/yikangliu823/cs231n-study-guide" target="_blank" rel="noopener noreferrer">GitHub</a>
+</div>
+<p>Activities run in your browser. Notes and progress stay in this browser when local storage is available. Sharing a lesson link leaves your notes private.</p>
+</div>
+</footer>
+</body>
+</html>

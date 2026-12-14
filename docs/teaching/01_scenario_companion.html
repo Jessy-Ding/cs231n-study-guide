@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Study map · Independent study guide to Stanford CS231n, Spring 2026. Explore lecture slides, browser activities and saved experiment results.">
+<title>Study map · CS231n Study Guide</title>
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/group.css">
+<script defer src="../assets/studio.js"></script>
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../index.html" aria-label="CS231n study guide home">CS231n<span> Study Guide</span></a>
+<nav class="nav-links" aria-label="Main navigation"><a class="current" aria-current="page" href="../teaching/01_scenario_companion.html">Study map</a> <a href="../slides.html">Slides</a> <a href="../experiments.html">Experiments</a> <a class="optional" href="../teaching/00_backpropagation.html">Backprop</a></nav>
+</div>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="main">
+<div class="page-head wrap">
+<p class="eyebrow">Your study map</p>
+<h1>Start where you are.</h1>
+<p class="lead">Choose the concepts you can already explain, then follow the recommended next step.</p>
+</div>
+<section class="wrap narrow" style="margin-left:auto;margin-right:auto;padding-bottom:50px">
+<h2 style="font-size:34px">Before choosing a model.</h2>
+<p style="margin-top:20px">You do not need all the prerequisites today. These three checks help you avoid starting in the middle.</p>
+<div class="checklist" id="readiness">
+<label>
+<input type="checkbox" value="pixels">I can explain how an image becomes a numerical array.</label>
+<label>
+<input type="checkbox" value="scores">I can distinguish a model prediction, a correct label, and a loss.</label>
+<label>
+<input type="checkbox" value="gradients">I can explain what a gradient measures and what an optimizer changes.</label>
+</div>
+<div class="readiness" aria-live="polite"><strong id="ready-title">Start with pixels and predictions.</strong>
+<p id="ready-desc" class="small" style="margin-top:12px">The foundations chapter builds the vocabulary without assuming calculus.</p><a id="ready-link" href="../learn/foundations.html" style="display:inline-block;margin-top:16px">Open foundations</a>
+</div>
+<p class="small" style="margin-top:24px">To edit the notebooks later, you will also need Python functions, arrays, and indexing. <a href="https://cs231n.github.io/python-numpy-tutorial/" target="_blank" rel="noopener">Official Python / NumPy tutorial</a>. Reading this guide does not require terminal commands.</p>
+</section>
+<section class="wash">
+<div class="wrap section">
+<div class="section-title">
+<p class="eyebrow">Your route through the material</p>
+<h2>Concept. Example.<br>Evidence.</h2>
+<p class="lead">Read a small piece of the lecture, work through an explanation, answer a question, and then inspect the actual run.</p>
+</div>
+<div class="notice"><strong id="study-count">0 of 14 lessons marked understood</strong>
+<p style="margin-top:8px">Mark a lesson once you can explain the result to a study partner.</p>
+<button class="text-button" id="clear-progress">Reset study marks</button>
+</div><a class="lesson-row" href="../learn/foundations.html">
+<div><small>Before assignment 1</small>
+<h3>Pixels, scores, and the learning loop</h3>
+<p>Build the vocabulary. Edit a tiny image and see the numbers change.</p>
+</div><span class="row-action">Start here</span></a><a class="lesson-row" href="00_backpropagation.html">
+<div><small>Bridge before neural networks</small>
+<h3>Backpropagation, explained step by step</h3>
+<p>Review derivatives, follow the chain rule, and try an update.</p>
+</div><span class="row-action">Explore</span></a>
+<div class="library-group" id="understand">
+<h2>Understand.</h2>
+<p class="lead">From a numerical image to a learned prediction.</p><a class="lesson-row" data-lesson-row="nearest-neighbors" href="../learn/nearest-neighbors.html">
+<div><small>A1-Q1 · <span class="study-state">Not marked yet</span></small>
+<h3>Nearest neighbors</h3>
+<p>Learn by looking nearby.</p>
+</div><span class="row-action">Open lesson</span></a><a class="lesson-row" data-lesson-row="scores-and-softmax" href="../learn/scores-and-softmax.html">
+<div><small>A1-Q2 · <span class="study-state">Not marked yet</span></small>
+<h3>Scores &amp; Softmax</h3>
+<p>Turn a picture into a prediction.</p>
+</div><span class="row-action">Open lesson</span></a><a class="lesson-row" data-lesson-row="two-layer-network" href="../learn/two-layer-network.html">
+<div><small>A1-Q3 · <span class="study-state">Not marked yet</span></small>
+<h3>Two-layer network</h3>
+<p>Give the model an intermediate idea.</p>
+</div><span class="row-action">Open lesson</span></a><a class="lesson-row" data-lesson-row="image-features" href="../learn/image-features.html">
+<div><small>A1-Q4 · <span class="study-state">Not marked yet</span></small>
+<h3>Image features</h3>
+<p>Describe what matters.</p>
+</div><span class="row-action">Open lesson</span></a>
+</div>
+<div class="library-group" id="build">
+<h2>Build.</h2>
+<p class="lead">Make the training procedure correct and useful.</p><a class="lesson-row" data-lesson-row="deep-networks" href="../learn/deep-networks.html">
+<div><small>A1-Q5 · <span class="study-state">Not marked yet</span></small>
+<h3>Deep networks &amp; optimizers</h3>
+<p>Make deeper networks learn.</p>
+</div><span class="row-action">Open lesson</span></a><a class="lesson-row" data-lesson-row="normalization" href="../learn/normalization.html">
+<div><small>A2-Q1 · <span class="study-state">Not marked yet</span></small>
+<h3>Normalization</h3>
+<p>Keep the scale manageable.</p>
+</div><span class="row-action">Open lesson</span></a><a class="lesson-row" data-lesson-row="dropout" href="../learn/dropout.html">
+<div><small>A2-Q2 · <span class="study-state">Not marked yet</span></small>
+<h3>Dropout</h3>
+<p>Practice without every clue.</p>
+</div><span class="row-action">Open lesson</span></a><a class="lesson-row" data-lesson-row="convolution" href="../learn/convolution.html">
+<div><small>A2-Q3 · <span class="study-state">Not marked yet</span></small>
+<h3>Convolution</h3>
+<p>One detector. Many locations.</p>
+</div><span class="row-action">Open lesson</span></a><a class="lesson-row" data-lesson-row="pytorch-training" href="../learn/pytorch-training.html">
+<div><small>A2-Q4 · <span class="study-state">Not marked yet</span></small>
+<h3>PyTorch training</h3>
+<p>Put the learning loop together.</p>
+</div><span class="row-action">Open lesson</span></a>
+</div>
+<div class="library-group" id="explore">
+<h2>Explore.</h2>
+<p class="lead">Connect established ideas to more complex tasks.</p><a class="lesson-row" data-lesson-row="image-captioning" href="../learn/image-captioning.html">
+<div><small>A2-Q5 · <span class="study-state">Not marked yet</span></small>
+<h3>Recurrent captioning</h3>
+<p>Describe an image, one word at a time.</p>
+</div><span class="row-action">Open lesson</span></a><a class="lesson-row" data-lesson-row="attention" href="../learn/attention.html">
+<div><small>A3-Q1 · <span class="study-state">Not marked yet</span></small>
+<h3>Attention &amp; Transformers</h3>
+<p>Choose the context that matters.</p>
+</div><span class="row-action">Open lesson</span></a><a class="lesson-row" data-lesson-row="self-supervision" href="../learn/self-supervision.html">
+<div><small>A3-Q2 · <span class="study-state">Not marked yet</span></small>
+<h3>Self-supervised learning</h3>
+<p>Find supervision inside the data.</p>
+</div><span class="row-action">Open lesson</span></a><a class="lesson-row" data-lesson-row="diffusion" href="../learn/diffusion.html">
+<div><small>A3-Q3 · <span class="study-state">Not marked yet</span></small>
+<h3>Diffusion</h3>
+<p>Build an image from noise.</p>
+</div><span class="row-action">Open lesson</span></a><a class="lesson-row" data-lesson-row="vision-and-language" href="../learn/vision-and-language.html">
+<div><small>A3-Q4 · <span class="study-state">Not marked yet</span></small>
+<h3>CLIP &amp; DINO</h3>
+<p>Connect pictures, words, and regions.</p>
+</div><span class="row-action">Open lesson</span></a>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="wrap">
+<strong>CS231n Study Guide</strong>
+<p style="margin-top:12px">An independent, AI-assisted companion to Stanford CS231n, Spring 2026. Stanford hosts the official slides, handouts and starter code. This guide adds explanations, activities and experiment summaries for self-study.</p>
+<div class="footer-links">
+<a href="../slides.html">Slides</a>
+<a href="../experiments.html">Experiments</a>
+<a href="../learn/sources.html">Sources and limitations</a>
+<a href="https://cs231n.stanford.edu/2026/" target="_blank" rel="noopener noreferrer">Stanford course</a>
+<a href="https://cs231n.stanford.edu/2026/assignments.html" target="_blank" rel="noopener noreferrer">Course guidelines</a>
+<a href="https://github.com/yikangliu823/cs231n-study-guide" target="_blank" rel="noopener noreferrer">GitHub</a>
+</div>
+<p>Activities run in your browser. Notes and progress stay in this browser when local storage is available. Sharing a lesson link leaves your notes private.</p>
+</div>
+</footer>
+</body>
+</html>

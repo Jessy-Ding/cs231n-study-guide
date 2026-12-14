@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Backpropagation · Independent study guide to Stanford CS231n, Spring 2026. Explore lecture slides, browser activities and saved experiment results.">
+<title>Backpropagation · CS231n Study Guide</title>
+<link rel="stylesheet" href="../assets/studio.css">
+<link rel="stylesheet" href="../assets/group.css">
+<script defer src="../assets/studio.js"></script>
+
+</head>
+<body data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="wrap nav-inner">
+<a class="brand" href="../index.html" aria-label="CS231n study guide home">CS231n<span> Study Guide</span></a>
+<nav class="nav-links" aria-label="Main navigation"><a href="../teaching/01_scenario_companion.html">Study map</a> <a href="../slides.html">Slides</a> <a href="../experiments.html">Experiments</a> <a class="current optional" aria-current="page" href="../teaching/00_backpropagation.html">Backprop</a></nav>
+</div>
+<div class="reading-progress" aria-hidden="true"></div>
+</header>
+<main id="main">
+<div class="page-head wrap">
+<p class="breadcrumb"><a href="../index.html">Overview</a> / <a href="../teaching/01_scenario_companion.html">Study map</a>
+</p>
+<p class="eyebrow">The theory bridge · lecture 4</p>
+<h1>Follow the error.<br>Understand the gradient.</h1>
+<p class="lead">Backpropagation becomes less mysterious when every number has a meaning. Begin with local sensitivity, follow a tiny network, then make one update.</p>
+</div>
+<div class="wrap lesson-layout">
+<aside class="lesson-side"><strong>In this lesson</strong><a href="#before">Prerequisite bridge</a><a href="#lecture">The lecture idea</a><a href="#lab">Interactive example</a><a href="#failure">Two useful failures</a><a href="#code">Connect to code</a><a href="#discussion">Discuss it</a>
+</aside>
+<div class="lesson-body">
+<section id="before">
+<div class="prereq"><strong>Start here if derivatives are new.</strong>
+<p>You need multiplication and the idea of prediction versus target. You do not need to derive matrix calculus before trying this example.</p><a href="../learn/foundations.html">Review pixels, predictions, and loss</a>
+</div>
+<h3>A derivative means local sensitivity.</h3>
+<p>If y = 3x, increasing x by a tiny amount changes y by three times that amount. The derivative dy/dx is 3. For many adjustable weights, collect those sensitivities into a gradient.</p>
+<p>If q = 2x and y = 3q, a tiny change in x gets multiplied by 2 and then by 3. The overall sensitivity is 6. This multiplication of linked sensitivities is the chain rule.</p>
+</section>
+<section id="lecture">
+<p class="eyebrow">The official starting point</p>
+<h2>Work backward through<br>small operations.</h2>
+<div class="source-callout">
+<p>Backpropagation combines an upstream derivative with the local derivative of an operation, applying the chain rule through a computational graph.</p>
+<p class="small">Lecture idea · paraphrased from the official material</p><a href="https://cs231n.stanford.edu/slides/2026/lecture_4.pdf#page=62" target="_blank" rel="noopener">Lecture 4, PDF page 62 · read the source</a>
+</div>
+<div class="bridge">
+<h3>The lecture’s small graph</h3>
+<p class="math">q = x + y; f = q × z</p>
+<p style="margin-top:18px">With x = -2, y = 5, and z = -4: q = 3 and f = -12. The local sensitivity of f to q is z = -4. Since q changes one-for-one with x, the sensitivity of f to x is -4 × 1 = -4.</p>
+<p class="small" style="margin-top:16px">Worked explanation of the lecture example. <a href="https://cs231n.stanford.edu/slides/2026/lecture_4.pdf#page=51" target="_blank" rel="noopener">Start at PDF page 51</a>. PDF positions differ from some printed slide numbers.</p>
+</div>
+<dl class="term-list">
+<div><dt>Computational graph</dt><dd>A record of small operations and how their outputs feed into later operations.</dd>
+</div>
+<div><dt>Upstream gradient</dt><dd>The derivative already received from the part of the graph closer to the final loss.</dd>
+</div>
+<div><dt>Local derivative</dt><dd>How an operation’s output responds to one of its own inputs.</dd>
+</div>
+<div><dt>Chain rule</dt><dd>Multiply sensitivities along a path. Add contributions if a variable affects the loss through several paths.</dd>
+</div>
+</dl>
+</section>
+<section id="lab">
+<p class="eyebrow">An original interactive teaching example</p>
+<h2>Two weights.<br>One wrong prediction.</h2>
+<p>The input is 2 and the target is 3. Our miniature network multiplies by w₁, applies ReLU, then multiplies by w₂. ReLU keeps positive values and replaces negative ones with zero.</p>
+<p>The loss is half the squared prediction error: L = ½(prediction − 3)². This simple regression loss makes the arithmetic visible; it is not the classification loss used everywhere in the assignments.</p>
+<div class="lab" id="backprop-lab">
+<div class="lab-top"><span class="small" id="step-label">Step 1 of 4 · Predict</span>
+<div class="step-indicator" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i>
+</div>
+</div>
+<div class="lab-stage">
+<div class="graph">
+<div class="node"><small>INPUT x</small><b>2</b>
+</div>
+<div class="node"><small>ReLU(2 × w₁)</small><b id="node-hidden">1.000</b>
+</div>
+<div class="node"><small>PREDICTION × w₂</small><b id="node-pred">1.500</b>
+</div>
+<div class="node"><small>LOSS · target 3</small><b id="node-loss">1.125</b>
+</div>
+</div>
+<div class="gradient-values" id="gradient-values" hidden>
+</div>
+</div>
+<div class="lab-controls">
+<label class="control"><span>Weight w₁ <output id="w1-value">0.50</output></span>
+<input id="w1" type="range" min="-1" max="2" step="0.01" value="0.5">
+</label>
+<label class="control"><span>Weight w₂ <output id="w2-value">1.50</output></span>
+<input id="w2" type="range" min="0.1" max="3" step="0.01" value="1.5">
+</label>
+<label class="control"><span>Learning rate <output id="lr-value">0.10</output></span>
+<input id="lr" type="range" min="0.01" max="1" step="0.01" value="0.1">
+</label>
+</div>
+<div class="lab-caption">
+<div id="step-copy" aria-live="polite">
+</div>
+<div class="lab-toolbar">
+<button class="pill" id="next-step">Measure the error</button>
+<button class="pill secondary" id="apply-update" hidden>Apply one update</button>
+<button class="text-button" id="reset-lab">Reset example</button>
+</div>
+<div id="update-result" class="result-change" hidden aria-live="polite">
+</div>
+</div>
+</div>
+<p class="small">All arithmetic runs locally in your browser. Sliders change this teaching example only. At ReLU’s exact zero kink, this demo uses derivative zero.</p>
+<details>
+<summary>Show the default calculation by hand</summary>
+<p>Prediction = 2 × 0.5 × 1.5 = 1.5. Loss = ½(1.5 − 3)² = 1.125.</p>
+<p>∂L/∂prediction = −1.5.<br>∂L/∂w₂ = −1.5 × 1 = −1.5.<br>∂L/∂w₁ = −1.5 × 1.5 × 1 × 2 = −4.5.</p>
+<p>With learning rate 0.1, both updates use the old gradients: w₁ becomes 0.95 and w₂ becomes 1.65. The new prediction is 3.135 and the new loss is 0.0091125.</p>
+</details>
+</section>
+<section id="failure">
+<h2>Try to break your intuition.</h2>
+<div class="checklist">
+<div>
+<h3>A large step can make things worse.</h3>
+<p>Reset. Set the learning rate to 1, advance to the update, and apply it. Compare the old and new loss. A local downhill direction does not guarantee an arbitrarily large step is helpful.</p>
+</div>
+<div>
+<h3>A large error can have a zero gradient.</h3>
+<p>Reset. Set w₁ to -0.5. ReLU blocks the path, so the prediction is zero and the loss is 4.5. Both weight gradients are zero in this example.</p>
+</div>
+</div>
+<div class="quiz" data-quiz data-correct="1" data-answer="Backpropagation computes gradients. The optimizer uses them to change parameters. Keeping those steps separate makes training code much easier to debug.">
+<p class="eyebrow">Pause and predict</p>
+<h3>What does backpropagation itself do?</h3>
+<div class="choices">
+<button type="button" aria-pressed="false" data-choice="0">Updates the weights automatically</button>
+<button type="button" aria-pressed="false" data-choice="1">Computes gradients of the loss</button>
+<button type="button" aria-pressed="false" data-choice="2">Chooses the dataset</button>
+</div>
+<p class="feedback" aria-live="polite">Choose an answer to see the reasoning.</p>
+</div>
+</section>
+<section id="code">
+<p class="eyebrow">Connect the theory to the experiment</p>
+<h2>The same idea.<br>Different implementations.</h2>
+<p>In NumPy you implement each backward function yourself. In PyTorch, autograd follows the recorded operations. The role of the gradient is the same.</p>
+<div class="bridge">
+<p><code>optimizer.zero_grad()</code> — clear old gradients.<br><code>loss.backward()</code> — calculate new gradients.<br><code>optimizer.step()</code> — update parameters.</p>
+</div>
+<div class="read-more"><a href="00_backpropagation.ipynb" download>Download the worked notebook</a><a href="../learn/two-layer-network.html#evidence">See the two-layer experiment</a>
+</div>
+<p class="small">The saved worked notebook checks the hand calculation against finite differences and PyTorch. To rerun the notebook, use a Python 3 Jupyter kernel with NumPy and PyTorch. A CPU is sufficient.</p>
+</section>
+<section id="discussion">
+<div class="discussion" data-note="backprop">
+<h3>Make it discussable.</h3>
+<p>If the loss is large but a gradient is zero, is backpropagation necessarily wrong? Use the ReLU example to explain. Then explain why backward() and step() are separate.</p>
+<label class="small" for="note-backprop">Your explanation or question</label><textarea id="note-backprop" placeholder="I think… because… What I still do not understand is…"></textarea>
+<p class="small note-status" aria-live="polite">Optional. Notes are saved on this device when browser storage is available.</p>
+<button class="text-button" data-copy-note>Copy discussion prompt</button>
+</div>
+<div class="actions"><a class="pill" href="../learn/two-layer-network.html">Continue to the two-layer network</a><a href="01_scenario_companion.html">Back to study map</a>
+</div>
+</section>
+</div>
+</div>
+</main>
+<footer class="footer">
+<div class="wrap">
+<strong>CS231n Study Guide</strong>
+<p style="margin-top:12px">An independent, AI-assisted companion to Stanford CS231n, Spring 2026. Stanford hosts the official slides, handouts and starter code. This guide adds explanations, activities and experiment summaries for self-study.</p>
+<div class="footer-links">
+<a href="../slides.html">Slides</a>
+<a href="../experiments.html">Experiments</a>
+<a href="../learn/sources.html">Sources and limitations</a>
+<a href="https://cs231n.stanford.edu/2026/" target="_blank" rel="noopener noreferrer">Stanford course</a>
+<a href="https://cs231n.stanford.edu/2026/assignments.html" target="_blank" rel="noopener noreferrer">Course guidelines</a>
+<a href="https://github.com/yikangliu823/cs231n-study-guide" target="_blank" rel="noopener noreferrer">GitHub</a>
+</div>
+<p>Activities run in your browser. Notes and progress stay in this browser when local storage is available. Sharing a lesson link leaves your notes private.</p>
+</div>
+</footer>
+</body>
+</html>

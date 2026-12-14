@@ -1,0 +1,164 @@
+{
+  "description": "Exploratory runs. Accuracy and IoU values in metrics are fractions unless the key indicates percent. Empty metric objects use the result and measure fields or plots in the guide.",
+  "limitations": "https://yikangliu823.github.io/cs231n-study-guide/learn/sources.html#checks",
+  "experiments": [
+    {
+      "id": "A1-Q1",
+      "topic": "Nearest neighbors",
+      "question": "https://cs231n.github.io/assignments2026/assignment1/#q1-k-nearest-neighbor-classifier",
+      "notebook": "knn.ipynb",
+      "result": "28.2%",
+      "measure": "test accuracy · 500 images",
+      "metrics": {
+        "test_accuracy": 0.282,
+        "best_k": 10.0
+      }
+    },
+    {
+      "id": "A1-Q2",
+      "topic": "Scores & Softmax",
+      "question": "https://cs231n.github.io/assignments2026/assignment1/#q2-implement-a-softmax-classifier",
+      "notebook": "softmax.ipynb",
+      "result": "38.5%",
+      "measure": "test accuracy · original split",
+      "metrics": {
+        "validation_accuracy": 0.402,
+        "test_accuracy": 0.385
+      }
+    },
+    {
+      "id": "A1-Q3",
+      "topic": "Two-layer network",
+      "question": "https://cs231n.github.io/assignments2026/assignment1/#q3-two-layer-neural-network",
+      "notebook": "two_layer_net.ipynb",
+      "result": "51.8%",
+      "measure": "test accuracy · validation 52.6%",
+      "metrics": {
+        "validation_accuracy": 0.526,
+        "test_accuracy": 0.518
+      }
+    },
+    {
+      "id": "A1-Q4",
+      "topic": "Image features",
+      "question": "https://cs231n.github.io/assignments2026/assignment1/#q4-higher-level-representations-image-features",
+      "notebook": "features.ipynb",
+      "result": "59.4%",
+      "measure": "feature-network test accuracy",
+      "metrics": {
+        "validation_accuracy": 0.616,
+        "linear_validation_accuracy": 0.525,
+        "linear_test_accuracy": 0.508,
+        "test_accuracy": 0.594
+      }
+    },
+    {
+      "id": "A1-Q5",
+      "topic": "Deep networks & optimizers",
+      "question": "https://cs231n.github.io/assignments2026/assignment1/#q5-training-a-fully-connected-network",
+      "notebook": "FullyConnectedNets.ipynb",
+      "result": "56.2%",
+      "measure": "test accuracy · validation 58.3%",
+      "metrics": {
+        "validation_accuracy": 0.583,
+        "test_accuracy": 0.562
+      }
+    },
+    {
+      "id": "A2-Q1",
+      "topic": "Normalization",
+      "question": "https://cs231n.github.io/assignments2026/assignment2/#q1-batch-normalization",
+      "notebook": "BatchNormalization.ipynb",
+      "result": "Full sweeps",
+      "measure": "initialization and batch-size comparisons",
+      "metrics": {}
+    },
+    {
+      "id": "A2-Q2",
+      "topic": "Dropout",
+      "question": "https://cs231n.github.io/assignments2026/assignment2/#q2-dropout",
+      "notebook": "Dropout.ipynb",
+      "result": "35.7%",
+      "measure": "observed peak validation with dropout",
+      "metrics": {}
+    },
+    {
+      "id": "A2-Q3",
+      "topic": "Convolution",
+      "question": "https://cs231n.github.io/assignments2026/assignment2/#q3-convolutional-neural-networks",
+      "notebook": "ConvolutionalNetworks.ipynb",
+      "result": "49.3%",
+      "measure": "training accuracy after the original one-epoch check",
+      "metrics": {}
+    },
+    {
+      "id": "A2-Q4",
+      "topic": "PyTorch training",
+      "question": "https://cs231n.github.io/assignments2026/assignment2/#q4-pytorch-on-cifar-10",
+      "notebook": "PyTorch.ipynb",
+      "result": "82.58%",
+      "measure": "test accuracy · 10,000 CIFAR-10 images",
+      "metrics": {
+        "validation_accuracy": 0.836,
+        "test_accuracy": 0.8258
+      }
+    },
+    {
+      "id": "A2-Q5",
+      "topic": "Recurrent captioning",
+      "question": "https://cs231n.github.io/assignments2026/assignment2/#q5-image-captioning-with-vanilla-rnns",
+      "notebook": "RNN_Captioning_pytorch.ipynb",
+      "result": "0.01337",
+      "measure": "final loss · 50-caption overfit diagnostic",
+      "metrics": {
+        "caption_final_loss": 0.013370339
+      }
+    },
+    {
+      "id": "A3-Q1",
+      "topic": "Attention & Transformers",
+      "question": "https://cs231n.github.io/assignments2026/assignment3/#q1-image-captioning-with-transformers",
+      "notebook": "Transformer_Captioning.ipynb",
+      "result": "47.01%",
+      "measure": "ViT test accuracy · exactly two epochs",
+      "metrics": {
+        "caption_final_loss": 0.023807006,
+        "vit_best_test_accuracy": 0.4701
+      }
+    },
+    {
+      "id": "A3-Q2",
+      "topic": "Self-supervised learning",
+      "question": "https://cs231n.github.io/assignments2026/assignment3/#q2-self-supervised-learning-for-image-classification",
+      "notebook": "Self_Supervised_Learning.ipynb",
+      "result": "82.21%",
+      "measure": "pretrained probe · random baseline 13.41%",
+      "metrics": {
+        "random_feature_probe_percent": 13.41,
+        "pretrained_feature_probe_percent": 82.21
+      }
+    },
+    {
+      "id": "A3-Q3",
+      "topic": "Diffusion",
+      "question": "https://cs231n.github.io/assignments2026/assignment3/#q3-denoising-diffusion-probabilistic-models",
+      "notebook": "DDPM.ipynb",
+      "result": "5 trajectories",
+      "measure": "saved cowboy-hat emoji samples",
+      "metrics": {}
+    },
+    {
+      "id": "A3-Q4",
+      "topic": "CLIP & DINO",
+      "question": "https://cs231n.github.io/assignments2026/assignment3/#q4-clip-and-dino",
+      "notebook": "CLIP_DINO.ipynb",
+      "result": "0.613",
+      "measure": "mean IoU · all 99 video frames",
+      "metrics": {
+        "first_frame_iou": 0.47,
+        "last_frame_iou": 0.517,
+        "all_frame_iou": 0.613
+      }
+    }
+  ]
+}
